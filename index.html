@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Compositor Musical</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <header class="header">
+      <h1>Minha melodia</h1>
+      <p>Escolha as notas e crie sua própria música</p>
+    </header>
+
+    <section class="song-library">
+      <div class="section-heading">
+        <h2>🎼 Músicas de exemplo</h2>
+        <span>Escolha uma para começar</span>
+      </div>
+      <div class="song-picker">
+        <select id="songSelect" aria-label="Escolher música de exemplo">
+          <option value="twinkle">✨ Brilha, Brilha, Estrelinha</option>
+          <option value="ode">🎵 Ode à Alegria</option>
+          <option value="frere">🎶 Frère Jacques</option>
+        </select>
+        <button id="loadSong" class="load-song">Carregar música</button>
+      </div>
+      <p class="hint">Ao carregar, as notas da música aparecem na composição. Você pode reproduzir, remover ou acrescentar notas livremente.</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>1. Escolha suas notas</h2>
+        <span>Toque para adicionar</span>
+      </div>
+      <div id="noteButtons" class="note-grid"></div>
+      <p class="hint">Clique em uma nota para adicioná-la à composição e ouvi-la individualmente.</p>
+    </section>
+
+    <section class="composition">
+      <div class="section-heading">
+        <h2>2. Sua composição</h2>
+        <span id="count">0 notas</span>
+      </div>
+      <div id="sequence" class="sequence">
+        <p class="empty">Sua sequência aparecerá aqui. Comece escolhendo uma nota!</p>
+      </div>
+      <p class="hint">Use o × para remover uma nota específica.</p>
+    </section>
+
+    <section>
+      <div class="section-heading">
+        <h2>3. Velocidade</h2>
+        <strong id="tempoLabel">120 BPM</strong>
+      </div>
+      <input id="tempo" type="range" min="50" max="220" value="120" step="5">
+      <div class="range-labels"><span>Lento</span><span>Rápido</span></div>
+    </section>
+
+    <section>
+      <h2>4. Reproduza sua melodia</h2>
+      <div class="controls">
+        <button id="play" class="primary">▶ Reproduzir</button>
+        <button id="stop" disabled>■ Parar</button>
+      </div>
+      <div class="controls secondary-controls">
+        <button id="undo" disabled>↶ Desfazer última</button>
+        <button id="clear" disabled>Limpar tudo</button>
+      </div>
+      <p id="status" class="status" aria-live="polite">Pronto para criar sua música.</p>
+    </section>
+
+    <footer>🎹 Dica: experimente combinar diferentes notas e velocidades para descobrir melodias.</footer>
+  </main>
+  <script src="script.js"></script>
+</body>
+</html>
